@@ -1,7 +1,5 @@
 # PRESAGE: Forecasting the Effects of Tabular Data Cleaning for Classification
 
-**PVLDB, Vol. 20, No. 1 (2027)**  
-*Nanpu Guo, Dongjie Wang, Jingcai Guo, Xiao Luo, Wei Fan, and Yanjie Fu*
 
 ---
 
