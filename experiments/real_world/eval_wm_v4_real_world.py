@@ -20,9 +20,9 @@ import torch
 import torch.nn.functional as F
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "03_code"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "synthetic"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "real_world"))
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "experiments" / "synthetic"))
+sys.path.insert(0, str(ROOT / "experiments" / "real_world"))
 
 from build_and_train_wm_v3 import GLOBAL_STAT_DIM, within_table_ranking_loss
 from build_and_train_wm_v4 import CrossCandidateWorldModelV4, add_within_table_relative_stats, listnet_loss
@@ -156,7 +156,7 @@ def _pred_wm_v4_full_table(wm, du_scale, arr, idx, device, learner_id: int):
 def eval_seed(seed: int):
     t0 = time.time()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    ckpt_dir = ROOT / "06_checkpoints" / "wm_v4_stageB4"
+    ckpt_dir = ROOT / "checkpoints" / "wm_v4_stageB4"
     w_state = torch.load(ckpt_dir / f"wm_v4_96k_seed{seed}.pt", map_location="cpu", weights_only=False)
     du_scale = float(w_state["du_scale"])
 
@@ -255,7 +255,7 @@ def eval_seed(seed: int):
             flush=True,
         )
 
-    out_dir = ROOT / "07_results" / "statistics" / "wm_v4_seeds"
+    out_dir = ROOT / "results" / "statistics" / "wm_v4_seeds"
     out_dir.mkdir(parents=True, exist_ok=True)
     res = {"seed": seed, "wall_time_sec": round(time.time() - t0, 2), "learners": learner_results}
     (out_dir / f"seed_{seed}.json").write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -263,7 +263,7 @@ def eval_seed(seed: int):
 
 def merge_all():
     proto = json.loads((ROOT / "confirmed_experiment_protocol.json").read_text(encoding="utf-8"))
-    out_dir = ROOT / "07_results" / "statistics" / "wm_v4_seeds"
+    out_dir = ROOT / "results" / "statistics" / "wm_v4_seeds"
     per_seed = [json.loads((out_dir / f"seed_{s}.json").read_text(encoding="utf-8")) for s in SEEDS]
     out = {
         "run_id": "wm_v4_stageB4_96k_complete_5seed",
@@ -273,9 +273,9 @@ def merge_all():
         "n_seeds": len(per_seed),
         "per_seed": per_seed,
     }
-    out_p = ROOT / "07_results" / "statistics" / "wm_v4_stageB4_96k_complete_5seed.json"
+    out_p = ROOT / "results" / "statistics" / "wm_v4_stageB4_96k_complete_5seed.json"
     out_p.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
-    (ROOT / "10_logs" / "wm_v4_stageB4_96k_complete_5seed.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    (ROOT / "logs" / "wm_v4_stageB4_96k_complete_5seed.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print("[WM-v4] Merged 5-seed results to", out_p, flush=True)
 
 

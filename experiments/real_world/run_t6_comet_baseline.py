@@ -21,9 +21,9 @@ from sklearn.model_selection import train_test_split
 import xgboost as xgb
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "03_code"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "synthetic"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "real_world"))
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "experiments" / "synthetic"))
+sys.path.insert(0, str(ROOT / "experiments" / "real_world"))
 
 from prior.build_t5_benchmark import T5_ERROR_CONFIGS, _enumerate_30plus_candidates, deterministic_table_seed
 from prior.generator import _encode_df_numeric, inject_errors
@@ -33,8 +33,8 @@ from train_and_eval_gate1 import _git_commit, _per_table_spearman, _sign_acc
 
 def main():
     t0 = time.time()
-    proc = ROOT / "04_data" / "processed"
-    cc18 = ROOT / "04_data" / "openml_cc18"
+    proc = ROOT / "data" / "processed"
+    cc18 = ROOT / "data" / "openml_cc18"
     test_data = json.loads((proc / "t5_test_benchmark_LOCKED.json").read_text(encoding="utf-8"))
     z = np.load(proc / "t5_smart_test_cache.npz")
     tids = z["table_id"]
@@ -44,7 +44,7 @@ def main():
     for t_entry in test_data:
         tname = t_entry["table_name"]
         target_col = t_entry["target_col"]
-        csv_path = (ROOT / "04_data" / "oulad" / "oulad_student_table.csv") if tname == "oulad_student" else (cc18 / f"{tname}.csv")
+        csv_path = (ROOT / "data" / "oulad" / "oulad_student_table.csv") if tname == "oulad_student" else (cc18 / f"{tname}.csv")
         df = pd.read_csv(csv_path).dropna(subset=[target_col]).reset_index(drop=True)
         if len(df) > 5000:
             df, _ = train_test_split(df, train_size=5000, random_state=42, stratify=df[target_col])
@@ -129,9 +129,9 @@ def main():
             "help_harm_acc": round(_sign_acc(t_arr["delta_u"], scores), 4),
         },
     }
-    p = ROOT / "07_results" / "statistics" / "t6_comet_inspired_baseline_test.json"
+    p = ROOT / "results" / "statistics" / "t6_comet_inspired_baseline_test.json"
     p.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
-    (ROOT / "10_logs" / "t6_comet_inspired_baseline_test.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    (ROOT / "logs" / "t6_comet_inspired_baseline_test.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(out, indent=2, ensure_ascii=False), flush=True)
 
 

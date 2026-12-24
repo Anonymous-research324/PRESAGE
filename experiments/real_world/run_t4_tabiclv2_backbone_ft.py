@@ -28,9 +28,9 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "03_code"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "synthetic"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "real_world"))
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "experiments" / "synthetic"))
+sys.path.insert(0, str(ROOT / "experiments" / "real_world"))
 
 from build_and_train_wm_v3 import GLOBAL_STAT_DIM, within_table_ranking_loss
 from build_and_train_wm_v4 import add_within_table_relative_stats, listnet_loss
@@ -135,7 +135,7 @@ def run_seed(seed: int):
     n_train = sum(p.numel() for p in model_init.parameters() if p.requires_grad)
 
     # Pre-adapt on 1,000 grouped synthetic tables from prior_v3_24k_train.npz (fast ~90s on GPU)
-    syn = np.load(ROOT / "04_data" / "synthetic" / "prior_v3_24k_train.npz")
+    syn = np.load(ROOT / "data" / "synthetic" / "prior_v3_24k_train.npz")
     tr_syn = {k: syn[k] for k in ("pair_feats", "global_stats", "table_id", "delta_u")}
     tr_syn["global_stats_32"] = add_within_table_relative_stats(tr_syn["global_stats"], tr_syn["table_id"])
     du_scale = float(max(1e-4, np.std(tr_syn["delta_u"])))
@@ -246,7 +246,7 @@ def run_seed(seed: int):
         }
         print(f"[T4-TabICLv2-FT] seed={seed} {learner_name} | ZS={learner_res[learner_name]['zero_shot_spearman']} | FT={learner_res[learner_name]['val_10table_ft_spearman']} (Acc {learner_res[learner_name]['val_10table_ft_help_harm_acc']})", flush=True)
 
-    out_dir = ROOT / "07_results" / "statistics" / "t4_tabiclv2_backbone_ft_seeds"
+    out_dir = ROOT / "results" / "statistics" / "t4_tabiclv2_backbone_ft_seeds"
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / f"seed_{seed}.json").write_text(json.dumps({
         "seed": seed,
@@ -259,7 +259,7 @@ def run_seed(seed: int):
 
 def merge():
     proto = json.loads((ROOT / "confirmed_experiment_protocol.json").read_text(encoding="utf-8"))
-    out_dir = ROOT / "07_results" / "statistics" / "t4_tabiclv2_backbone_ft_seeds"
+    out_dir = ROOT / "results" / "statistics" / "t4_tabiclv2_backbone_ft_seeds"
     per_seed = [json.loads((out_dir / f"seed_{s}.json").read_text(encoding="utf-8")) for s in SEEDS]
     out = {
         "run_id": "t4_tabiclv2_pretrained_backbone_ft_5seed",
@@ -270,9 +270,9 @@ def merge():
         "n_seeds": len(per_seed),
         "per_seed": per_seed,
     }
-    p = ROOT / "07_results" / "statistics" / "t4_tabiclv2_pretrained_backbone_ft_5seed.json"
+    p = ROOT / "results" / "statistics" / "t4_tabiclv2_pretrained_backbone_ft_5seed.json"
     p.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
-    (ROOT / "10_logs" / "t4_tabiclv2_pretrained_backbone_ft_5seed.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    (ROOT / "logs" / "t4_tabiclv2_pretrained_backbone_ft_5seed.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print("[T4-TabICLv2-FT] Merged to", p, flush=True)
 
 

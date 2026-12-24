@@ -35,7 +35,7 @@ from sklearn.model_selection import train_test_split
 import xgboost as xgb
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "03_code"))
+sys.path.insert(0, str(ROOT / "src"))
 
 from ops import apply_operation, compute_cell_fix_harm
 from prior.generator import _encode_df_numeric, inject_errors
@@ -305,10 +305,10 @@ def _evaluate_real_error_table(name: str, dirty_csv: Path, clean_csv: Path, seed
 
 def main():
     t0 = time.time()
-    out_dir = ROOT / "04_data" / "processed"
+    out_dir = ROOT / "data" / "processed"
     out_dir.mkdir(parents=True, exist_ok=True)
-    real_err_dir = ROOT / "04_data" / "real_errors"
-    cc18_dir = ROOT / "04_data" / "openml_cc18"
+    real_err_dir = ROOT / "data" / "real_errors"
+    cc18_dir = ROOT / "data" / "openml_cc18"
     cc18_dir.mkdir(parents=True, exist_ok=True)
 
     status_report: Dict[str, Any] = {"started_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
@@ -377,7 +377,7 @@ def main():
             table_jobs.append((f"openml_{did}_{name}", str(csv_p), tgt, 42))
 
         # Check OULAD table if present
-        oulad_csv = ROOT / "04_data" / "oulad" / "oulad_student_table.csv"
+        oulad_csv = ROOT / "data" / "oulad" / "oulad_student_table.csv"
         has_oulad = oulad_csv.exists()
         if has_oulad:
             table_jobs.append(("oulad_student", str(oulad_csv), "passed", 42))

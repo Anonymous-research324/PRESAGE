@@ -19,9 +19,9 @@ import numpy as np
 import torch
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "03_code"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "synthetic"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "real_world"))
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "experiments" / "synthetic"))
+sys.path.insert(0, str(ROOT / "experiments" / "real_world"))
 
 from build_and_train_wm_v3 import GLOBAL_STAT_DIM
 from build_and_train_wm_v4 import CrossCandidateWorldModelV4, add_within_table_relative_stats
@@ -39,13 +39,13 @@ from run_vldb_unified_eval import (
 from run_wm_v4_plus_h1_h2_target import LocallyScaledCQR, _compute_local_scale
 from train_and_eval_gate1 import _git_commit, _per_table_spearman, _sign_acc
 
-SHARD_DIR = ROOT / "07_results" / "statistics" / "vldb_fallback_sens_shards"
-OUT_PATH = ROOT / "07_results" / "statistics" / "vldb_fallback_sensitivity_5seed.json"
+SHARD_DIR = ROOT / "results" / "statistics" / "vldb_fallback_sens_shards"
+OUT_PATH = ROOT / "results" / "statistics" / "vldb_fallback_sensitivity_5seed.json"
 
 
 def _get_fallback_mask_test(te_recs) -> np.ndarray:
     """Identify the exact 9 degenerate-table test candidates (u_after_auc == 0.5)."""
-    raw = json.loads((ROOT / "04_data" / "processed" / "t5_test_benchmark_LOCKED.json").read_text())
+    raw = json.loads((ROOT / "data" / "processed" / "t5_test_benchmark_LOCKED.json").read_text())
     fb_keys = set()
     for t in raw:
         for r in t["records"]:
@@ -62,7 +62,7 @@ def _get_fallback_mask_test(te_recs) -> np.ndarray:
 def run_seed(seed: int):
     t0 = time.time()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    ckpt = torch.load(ROOT / "06_checkpoints" / "wm_v4_stageB4" / f"wm_v4_96k_seed{seed}.pt", map_location="cpu", weights_only=False)
+    ckpt = torch.load(ROOT / "checkpoints" / "wm_v4_stageB4" / f"wm_v4_96k_seed{seed}.pt", map_location="cpu", weights_only=False)
     du_scale = float(ckpt["du_scale"])
     wm_base = CrossCandidateWorldModelV4(
         in_features=7, global_stat_dim=GLOBAL_STAT_DIM * 2, d_model=384, n_heads=8, n_layers=6, dropout=0.1

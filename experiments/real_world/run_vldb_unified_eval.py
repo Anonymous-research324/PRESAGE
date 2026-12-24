@@ -24,9 +24,9 @@ import numpy as np
 import torch
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "03_code"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "synthetic"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "real_world"))
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "experiments" / "synthetic"))
+sys.path.insert(0, str(ROOT / "experiments" / "real_world"))
 
 from build_and_train_wm_v3 import GLOBAL_STAT_DIM
 from build_and_train_wm_v4 import CrossCandidateWorldModelV4, add_within_table_relative_stats
@@ -43,8 +43,8 @@ from train_and_eval_gate1 import _git_commit, _per_table_spearman, _sign_acc
 SEEDS = [42, 1024, 2025, 3407, 7777]
 BUDGETS_FULL = [1, 2, 3, 5, 10, 33]
 BUDGETS_AUTO = [1, 2, 3, 5, 10, 30]
-SHARD_DIR = ROOT / "07_results" / "statistics" / "vldb_unified_shards"
-OUT_PATH = ROOT / "07_results" / "statistics" / "vldb_unified_5seed.json"
+SHARD_DIR = ROOT / "results" / "statistics" / "vldb_unified_shards"
+OUT_PATH = ROOT / "results" / "statistics" / "vldb_unified_5seed.json"
 
 
 def _subset_bundle(arr: dict, mask: np.ndarray) -> dict:
@@ -213,7 +213,7 @@ def _run_source_table_5fold(
 def run_single_seed(seed: int):
     t0 = time.time()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    ckpt = torch.load(ROOT / "06_checkpoints" / "wm_v4_stageB4" / f"wm_v4_96k_seed{seed}.pt", map_location="cpu", weights_only=False)
+    ckpt = torch.load(ROOT / "checkpoints" / "wm_v4_stageB4" / f"wm_v4_96k_seed{seed}.pt", map_location="cpu", weights_only=False)
     du_scale = float(ckpt["du_scale"])
     wm_base = CrossCandidateWorldModelV4(
         in_features=7, global_stat_dim=GLOBAL_STAT_DIM * 2, d_model=384, n_heads=8, n_layers=6, dropout=0.1

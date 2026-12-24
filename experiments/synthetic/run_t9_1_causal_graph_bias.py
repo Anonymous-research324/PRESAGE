@@ -37,9 +37,9 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "03_code"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "synthetic"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "real_world"))
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "experiments" / "synthetic"))
+sys.path.insert(0, str(ROOT / "experiments" / "real_world"))
 
 from build_and_train_wm_v3 import GLOBAL_STAT_DIM, extract_global_diff_stats, within_table_ranking_loss
 from ops import apply_operation, compute_cell_fix_harm
@@ -164,7 +164,7 @@ def _gen_one_graph_group(args: Tuple[int, str, int]) -> List[Dict[str, Any]]:
 
 def build_graph_data():
     t0 = time.time()
-    out_dir = ROOT / "04_data" / "synthetic"
+    out_dir = ROOT / "data" / "synthetic"
     ctx = mp.get_context("spawn")
     for tag, n_tabs, mode, seed in [
         ("t9_1_graph_train_10k", 1000, "train_holdout", 910001),
@@ -281,7 +281,7 @@ def run_seed(seed: int, epochs: int = 10):
     t0 = time.time()
     _set_seed(seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    syn = ROOT / "04_data" / "synthetic"
+    syn = ROOT / "data" / "synthetic"
     tr = {k: v for k, v in np.load(syn / "t9_1_graph_train_10k.npz").items()}
     ev_in = {k: v for k, v in np.load(syn / "t9_1_graph_eval_indist.npz").items()}
     ev_ho = {k: v for k, v in np.load(syn / "t9_1_graph_eval_heldout.npz").items()}
@@ -350,7 +350,7 @@ def run_seed(seed: int, epochs: int = 10):
         eval_res["p_full_gt_wrong"] = round(_paired_p(sp_map["full_graph"], sp_map["wrong_graph"]), 6)
         res_all[split_name] = eval_res
 
-    out_dir = ROOT / "07_results" / "statistics" / "t9_1_causal_graph_seeds"
+    out_dir = ROOT / "results" / "statistics" / "t9_1_causal_graph_seeds"
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / f"seed_{seed}.json").write_text(json.dumps({"seed": seed, "wall_time_sec": round(time.time() - t0, 2), "results": res_all}, indent=2), encoding="utf-8")
     in_r = res_all["indist_60tables"]
@@ -359,12 +359,12 @@ def run_seed(seed: int, epochs: int = 10):
 
 def merge():
     proto = json.loads((ROOT / "confirmed_experiment_protocol.json").read_text(encoding="utf-8"))
-    out_dir = ROOT / "07_results" / "statistics" / "t9_1_causal_graph_seeds"
+    out_dir = ROOT / "results" / "statistics" / "t9_1_causal_graph_seeds"
     per_seed = [json.loads((out_dir / f"seed_{s}.json").read_text(encoding="utf-8")) for s in SEEDS]
     out = {"run_id": "t9_1_partial_causal_graph_5seed", "stage": "bonus_t9", "protocol_sha256": proto["sha256"], "git_commit": _git_commit(), "n_seeds": len(per_seed), "per_seed": per_seed}
-    p = ROOT / "07_results" / "statistics" / "t9_1_partial_causal_graph_5seed.json"
+    p = ROOT / "results" / "statistics" / "t9_1_partial_causal_graph_5seed.json"
     p.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
-    (ROOT / "10_logs" / "t9_1_partial_causal_graph_5seed.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    (ROOT / "logs" / "t9_1_partial_causal_graph_5seed.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print("[T9-1] Merged to", p, flush=True)
 
 

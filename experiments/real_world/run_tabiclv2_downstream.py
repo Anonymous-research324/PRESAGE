@@ -27,9 +27,9 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader, TensorDataset
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "03_code"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "synthetic"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "real_world"))
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "experiments" / "synthetic"))
+sys.path.insert(0, str(ROOT / "experiments" / "real_world"))
 
 from decide import (
     ConformalCalibrator,
@@ -91,8 +91,8 @@ def _eval_tabicl(df_train: pd.DataFrame, df_eval: pd.DataFrame, target_col: str,
 def _label_shard(shard_idx: int, num_shards: int):
     from tabicl import TabICLClassifier
 
-    proc_dir = ROOT / "04_data" / "processed"
-    cc18_dir = ROOT / "04_data" / "openml_cc18"
+    proc_dir = ROOT / "data" / "processed"
+    cc18_dir = ROOT / "data" / "openml_cc18"
     val_data = json.loads((proc_dir / "t5_val_benchmark.json").read_text(encoding="utf-8"))
     test_data = json.loads((proc_dir / "t5_test_benchmark_LOCKED.json").read_text(encoding="utf-8"))
     all_entries = [("val", e) for e in val_data] + [("test", e) for e in test_data]
@@ -108,7 +108,7 @@ def _label_shard(shard_idx: int, num_shards: int):
         t0 = time.time()
         tname = t_entry["table_name"]
         target_col = t_entry["target_col"]
-        csv_path = (ROOT / "04_data" / "oulad" / "oulad_student_table.csv") if tname == "oulad_student" else (cc18_dir / f"{tname}.csv")
+        csv_path = (ROOT / "data" / "oulad" / "oulad_student_table.csv") if tname == "oulad_student" else (cc18_dir / f"{tname}.csv")
         df = pd.read_csv(csv_path).dropna(subset=[target_col]).reset_index(drop=True)
         if len(df) > 5000:
             df, _ = train_test_split(df, train_size=5000, random_state=base_seed, stratify=df[target_col])
@@ -165,7 +165,7 @@ def _label_shard(shard_idx: int, num_shards: int):
 
 
 def _load_tabicl_arrays(split_name: str):
-    proc_dir = ROOT / "04_data" / "processed"
+    proc_dir = ROOT / "data" / "processed"
     cache_npz = proc_dir / f"t5_smart_{split_name}_cache.npz"
     rec_json = proc_dir / f"t5_smart_{split_name}_cache.recs.json"
     loaded = np.load(cache_npz)
@@ -312,7 +312,7 @@ def _eval_seed(seed: int):
     oulad_mask = np.array([r["table_name"] == "oulad_student" for r in test_recs])
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    ckpt_dir = ROOT / "06_checkpoints" / "wm_v2_stageB2"
+    ckpt_dir = ROOT / "checkpoints" / "wm_v2_stageB2"
     w_state = torch.load(ckpt_dir / f"wm_v2_20k_seed{seed}.pt", map_location="cpu", weights_only=False)
     d_state = torch.load(ckpt_dir / f"diff_v2_20k_seed{seed}.pt", map_location="cpu", weights_only=False)
     du_scale = float(w_state.get("du_scale", 0.004095))
@@ -349,7 +349,7 @@ def _eval_seed(seed: int):
         tids_te, y_te, yt_wm, qt_lo_cal, test_arr["delta_u_dirty_val"], tau_harm, budgets=[1, 2, 3, 5, 10, 15, 33]
     )
 
-    out_dir = ROOT / "07_results" / "statistics" / "tabiclv2_seeds"
+    out_dir = ROOT / "results" / "statistics" / "tabiclv2_seeds"
     out_dir.mkdir(parents=True, exist_ok=True)
     res = {
         "seed": seed,
@@ -374,7 +374,7 @@ def _eval_seed(seed: int):
 
 def _merge_eval():
     proto = json.loads((ROOT / "confirmed_experiment_protocol.json").read_text(encoding="utf-8"))
-    out_dir = ROOT / "07_results" / "statistics" / "tabiclv2_seeds"
+    out_dir = ROOT / "results" / "statistics" / "tabiclv2_seeds"
     per_seed = [json.loads((out_dir / f"seed_{s}.json").read_text(encoding="utf-8")) for s in SEEDS]
     out = {
         "run_id": "phase2_tabiclv2_downstream_5seed",
@@ -385,9 +385,9 @@ def _merge_eval():
         "n_seeds": len(per_seed),
         "per_seed": per_seed,
     }
-    out_p = ROOT / "07_results" / "statistics" / "phase2_tabiclv2_5seed.json"
+    out_p = ROOT / "results" / "statistics" / "phase2_tabiclv2_5seed.json"
     out_p.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
-    (ROOT / "10_logs" / "phase2_tabiclv2_5seed.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    (ROOT / "logs" / "phase2_tabiclv2_5seed.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print("[TabICLv2] Merged 5-seed results to", out_p, flush=True)
 
 

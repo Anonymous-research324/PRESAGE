@@ -10,7 +10,7 @@ Stage B Performance Attack (`wm_v3`) Real-World Evaluation & 10-Table OOF Confor
    - Fine-tunes final model on all 10 val tables using the exact val-CV hyperparams (4 epochs, lr=5e-5, grouped ranking + pinball).
    - Evaluates on 20 locked test tables (incl. separate OULAD row), PI90 coverage (target 85%-95%), harm rate reduction,
      and greedy+abstention vs trial-and-error vs oracle budget curves — for BOTH GBDT and TabICLv2!
-3. `--merge`: Merges all 5 seeds into `07_results/statistics/wm_v3_protocol_v2_5seed.json`.
+3. `--merge`: Merges all 5 seeds into `results/statistics/wm_v3_protocol_v2_5seed.json`.
 """
 
 from __future__ import annotations
@@ -33,9 +33,9 @@ import torch
 import torch.nn.functional as F
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "03_code"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "synthetic"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "real_world"))
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "experiments" / "synthetic"))
+sys.path.insert(0, str(ROOT / "experiments" / "real_world"))
 
 from build_and_train_wm_v3 import (
     GLOBAL_STAT_DIM,
@@ -64,7 +64,7 @@ def _extract_gstats_one_table(args: Tuple[Dict[str, Any], str, int]) -> np.ndarr
     csv_dir = Path(csv_dir_str)
     tname = t_entry["table_name"]
     target_col = t_entry["target_col"]
-    csv_path = (ROOT / "04_data" / "oulad" / "oulad_student_table.csv") if tname == "oulad_student" else (csv_dir / f"{tname}.csv")
+    csv_path = (ROOT / "data" / "oulad" / "oulad_student_table.csv") if tname == "oulad_student" else (csv_dir / f"{tname}.csv")
     df = pd.read_csv(csv_path).dropna(subset=[target_col]).reset_index(drop=True)
     if len(df) > 5000:
         df, _ = train_test_split(df, train_size=5000, random_state=base_seed, stratify=df[target_col])
@@ -98,8 +98,8 @@ def _extract_gstats_one_table(args: Tuple[Dict[str, Any], str, int]) -> np.ndarr
 
 def prep_gstats():
     t0 = time.time()
-    proc = ROOT / "04_data" / "processed"
-    cc18 = ROOT / "04_data" / "openml_cc18"
+    proc = ROOT / "data" / "processed"
+    cc18 = ROOT / "data" / "openml_cc18"
     ctx = mp.get_context("spawn")
     for split, jname in [("val", "t5_val_benchmark.json"), ("test", "t5_test_benchmark_LOCKED.json")]:
         data = json.loads((proc / jname).read_text(encoding="utf-8"))
@@ -114,7 +114,7 @@ def prep_gstats():
 
 
 def _load_real_bundle(split: str, learner: str):
-    proc = ROOT / "04_data" / "processed"
+    proc = ROOT / "data" / "processed"
     if learner == "gbdt":
         z = np.load(proc / f"t5_smart_{split}_cache.npz")
         arr = {k: z[k].copy() for k in z.files}
@@ -277,7 +277,7 @@ def _pred_diff_v3(diff_m, arr, idx, device, learner_id: int):
 def eval_seed(seed: int):
     t0 = time.time()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    ckpt_dir = ROOT / "06_checkpoints" / "wm_v3_stageB3"
+    ckpt_dir = ROOT / "checkpoints" / "wm_v3_stageB3"
     w_state = torch.load(ckpt_dir / f"wm_v3_24k_seed{seed}.pt", map_location="cpu", weights_only=False)
     d_state = torch.load(ckpt_dir / f"diff_v3_24k_seed{seed}.pt", map_location="cpu", weights_only=False)
     du_scale = float(w_state["du_scale"])
@@ -388,7 +388,7 @@ def eval_seed(seed: int):
             flush=True,
         )
 
-    out_dir = ROOT / "07_results" / "statistics" / "wm_v3_seeds"
+    out_dir = ROOT / "results" / "statistics" / "wm_v3_seeds"
     out_dir.mkdir(parents=True, exist_ok=True)
     res = {"seed": seed, "wall_time_sec": round(time.time() - t0, 2), "learners": learner_results}
     (out_dir / f"seed_{seed}.json").write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -396,7 +396,7 @@ def eval_seed(seed: int):
 
 def merge_all():
     proto = json.loads((ROOT / "confirmed_experiment_protocol.json").read_text(encoding="utf-8"))
-    out_dir = ROOT / "07_results" / "statistics" / "wm_v3_seeds"
+    out_dir = ROOT / "results" / "statistics" / "wm_v3_seeds"
     per_seed = [json.loads((out_dir / f"seed_{s}.json").read_text(encoding="utf-8")) for s in SEEDS]
     out = {
         "run_id": "wm_v3_stageB3_complete_5seed",
@@ -406,9 +406,9 @@ def merge_all():
         "n_seeds": len(per_seed),
         "per_seed": per_seed,
     }
-    out_p = ROOT / "07_results" / "statistics" / "wm_v3_stageB3_complete_5seed.json"
+    out_p = ROOT / "results" / "statistics" / "wm_v3_stageB3_complete_5seed.json"
     out_p.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
-    (ROOT / "10_logs" / "wm_v3_stageB3_complete_5seed.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    (ROOT / "logs" / "wm_v3_stageB3_complete_5seed.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print("[WM-v3] Merged 5-seed results to", out_p, flush=True)
 
 

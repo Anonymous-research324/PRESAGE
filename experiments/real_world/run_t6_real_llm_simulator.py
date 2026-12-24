@@ -23,8 +23,8 @@ from typing import Any, Dict, List
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "03_code"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "synthetic"))
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "experiments" / "synthetic"))
 
 # Frozen prompt template (finalized on validation tables, zero test leakage)
 SYSTEM_PROMPT = (
@@ -78,7 +78,7 @@ def run_shard(split: str, shard_idx: int, num_shards: int, model_path: str):
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     t0 = time.time()
-    proc = ROOT / "04_data" / "processed"
+    proc = ROOT / "data" / "processed"
     recs = json.loads((proc / f"t5_smart_{split}_cache.recs.json").read_text(encoding="utf-8"))
     gstats = np.load(proc / f"t5_gstats_{split}.npy")
     assert len(recs) == len(gstats)
@@ -122,7 +122,7 @@ def run_shard(split: str, shard_idx: int, num_shards: int, model_path: str):
             txt = tokenizer.decode(gen[j, in_len:], skip_special_tokens=True)
             preds[str(idx)] = {"delta_u_pred": _parse_delta_u(txt), "raw": txt[:120]}
 
-    out_dir = ROOT / "07_results" / "statistics" / "t6_llm_shards"
+    out_dir = ROOT / "results" / "statistics" / "t6_llm_shards"
     out_dir.mkdir(parents=True, exist_ok=True)
     out_p = out_dir / f"{split}_shard_{shard_idx}.json"
     out_p.write_text(json.dumps({"model": Path(model_path).name, "split": split, "shard": shard_idx, "wall_time_sec": round(time.time() - t0, 2), "preds": preds}, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -131,12 +131,12 @@ def run_shard(split: str, shard_idx: int, num_shards: int, model_path: str):
 
 def merge_and_eval(split: str, num_shards: int, model_name: str):
     from train_and_eval_gate1 import _git_commit, _paired_p, _per_table_spearman, _sign_acc
-    proc = ROOT / "04_data" / "processed"
+    proc = ROOT / "data" / "processed"
     z = np.load(proc / f"t5_smart_{split}_cache.npz")
     tids = z["table_id"]
     y_gbdt = z["delta_u"]
 
-    out_dir = ROOT / "07_results" / "statistics" / "t6_llm_shards"
+    out_dir = ROOT / "results" / "statistics" / "t6_llm_shards"
     merged = {}
     for s in range(num_shards):
         d = json.loads((out_dir / f"{split}_shard_{s}.json").read_text(encoding="utf-8"))
@@ -149,7 +149,7 @@ def merge_and_eval(split: str, num_shards: int, model_name: str):
     # Also evaluate against TabICLv2 ground truth if available
     tabicl_res = {}
     try:
-        sys.path.insert(0, str(ROOT / "05_experiments" / "real_world"))
+        sys.path.insert(0, str(ROOT / "experiments" / "real_world"))
         from run_tabiclv2_downstream import _load_tabicl_arrays
         t_arr, _ = _load_tabicl_arrays(split)
         sp_tab = _per_table_spearman(t_arr["table_id"], t_arr["delta_u"], preds)
@@ -177,9 +177,9 @@ def merge_and_eval(split: str, num_shards: int, model_name: str):
         "tabiclv2": tabicl_res,
         "per_table_spearman_gbdt": [round(float(x), 4) for x in sp_gbdt],
     }
-    p = ROOT / "07_results" / "statistics" / f"t6_real_llm_simulator_{split}.json"
+    p = ROOT / "results" / "statistics" / f"t6_real_llm_simulator_{split}.json"
     p.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
-    (ROOT / "10_logs" / f"t6_real_llm_simulator_{split}.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    (ROOT / "logs" / f"t6_real_llm_simulator_{split}.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(out, indent=2, ensure_ascii=False), flush=True)
 
 

@@ -1,6 +1,6 @@
 """
 Prepare the real OULAD student-level table (Kuzilek et al., Scientific Data 2017, CC BY 4.0)
-from the official UCI/Open University archive (`04_data/oulad/oulad_uci.zip`).
+from the official UCI/Open University archive (`data/oulad/oulad_uci.zip`).
 
 Taskbook Section 5.1 specification:
 - 32,593 students, 7 courses (code_module), 22 presentations (code_module x code_presentation)
@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-OULAD_DIR = ROOT / "04_data" / "oulad"
+OULAD_DIR = ROOT / "data" / "oulad"
 
 
 def main():

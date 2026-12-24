@@ -2,7 +2,7 @@
 Stage B4 Scaling & Cross-Candidate Ranking (`wm_v4`):
 1. `--build-prior` (32 CPUs): Generates 8,000 diverse wide/realistic synthetic dirty tables x 12 ops = 96,000 grouped samples
    under native XGBoost NaN handling (strictly holding out O5/O7 and fd_violation/label_error), stored cleanly in
-   `04_data/synthetic/prior_v4_96k_train.npz` (uncompressed `np.savez` for instant zero-CPU-overhead RAM loading!).
+   `data/synthetic/prior_v4_96k_train.npz` (uncompressed `np.savez` for instant zero-CPU-overhead RAM loading!).
 2. `CrossCandidateWorldModelV4`:
    - Same 15M-param 6-layer AxialTabularBlock cell backbone (`d_model=384, n_heads=8, n_layers=6`).
    - 32-dim global diff summary: 16-dim absolute full-table diff stats + 16-dim within-table centered relative diff stats (NO op names!).
@@ -29,9 +29,9 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "03_code"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "synthetic"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "real_world"))
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "experiments" / "synthetic"))
+sys.path.insert(0, str(ROOT / "experiments" / "real_world"))
 
 from build_and_train_wm_v3 import (
     GLOBAL_STAT_DIM,
@@ -202,7 +202,7 @@ def _generate_one_v4_group(args: Tuple[int, str, int]) -> List[Dict[str, Any]]:
 
 def build_prior_v4(n_train_tables: int = 8000):
     t0 = time.time()
-    out_dir = ROOT / "04_data" / "synthetic"
+    out_dir = ROOT / "data" / "synthetic"
     out_dir.mkdir(parents=True, exist_ok=True)
     ctx = mp.get_context("spawn")
 
@@ -369,8 +369,8 @@ def train_seed_v4(seed: int, epochs: int = 8):
     t0 = time.time()
     _set_seed(seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    syn_dir = ROOT / "04_data" / "synthetic"
-    ckpt_dir = ROOT / "06_checkpoints" / "wm_v4_stageB4"
+    syn_dir = ROOT / "data" / "synthetic"
+    ckpt_dir = ROOT / "checkpoints" / "wm_v4_stageB4"
     ckpt_dir.mkdir(parents=True, exist_ok=True)
 
     tr_f = np.load(syn_dir / "prior_v4_96k_train.npz")

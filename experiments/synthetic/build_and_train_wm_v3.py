@@ -34,9 +34,9 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "03_code"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "synthetic"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "real_world"))
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "experiments" / "synthetic"))
+sys.path.insert(0, str(ROOT / "experiments" / "real_world"))
 
 from ops import apply_operation, compute_cell_fix_harm
 from prior.build_t5_benchmark import _eval_gbdt_multiclass
@@ -279,7 +279,7 @@ def _generate_one_table_group(args: Tuple[int, str, int]) -> List[Dict[str, Any]
 
 def build_prior_v3(n_train_tables: int = 2000):
     t0 = time.time()
-    out_dir = ROOT / "04_data" / "synthetic"
+    out_dir = ROOT / "data" / "synthetic"
     out_dir.mkdir(parents=True, exist_ok=True)
     ctx = mp.get_context("spawn")
 
@@ -420,8 +420,8 @@ def train_seed_v3(seed: int, epochs: int = 10):
     t0 = time.time()
     _set_seed(seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    syn_dir = ROOT / "04_data" / "synthetic"
-    ckpt_dir = ROOT / "06_checkpoints" / "wm_v3_stageB3"
+    syn_dir = ROOT / "data" / "synthetic"
+    ckpt_dir = ROOT / "checkpoints" / "wm_v3_stageB3"
     ckpt_dir.mkdir(parents=True, exist_ok=True)
 
     tr_f = np.load(syn_dir / "prior_v3_24k_train.npz")

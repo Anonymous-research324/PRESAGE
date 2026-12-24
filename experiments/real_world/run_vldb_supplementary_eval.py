@@ -5,7 +5,7 @@ VLDB 2027 Supplementary Evidence Suite (`run_vldb_supplementary_eval.py`):
 2. Exact 5-seed Validation OOF Locally Scaled CQR PI90 coverage (resolving F-03 cleanly).
 3. Real Wall-Clock Latency Benchmark (ms / dirty table for 33 candidates):
    PRESAGE (single) vs PRESAGE+ (5-fold) vs 33x XGBoost GBDT vs 33x TabICLv2 vs Qwen2.5-3B LLM.
-Outputs: `07_results/statistics/vldb_supplementary_5seed.json`.
+Outputs: `results/statistics/vldb_supplementary_5seed.json`.
 """
 
 from __future__ import annotations
@@ -20,9 +20,9 @@ import numpy as np
 import torch
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "03_code"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "synthetic"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "real_world"))
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "experiments" / "synthetic"))
+sys.path.insert(0, str(ROOT / "experiments" / "real_world"))
 
 from build_and_train_wm_v3 import GLOBAL_STAT_DIM
 from build_and_train_wm_v4 import CrossCandidateWorldModelV4, add_within_table_relative_stats
@@ -133,7 +133,7 @@ def benchmark_latency(wm_base, du_scale: float, test_arr: dict, device: torch.de
     dt_xgb33_ms = (time.perf_counter() - t_xgb0) * 1000.0
 
     # Check LLM logged wall time if present
-    llm_p = ROOT / "07_results" / "statistics" / "t6_real_llm_simulator_test.json"
+    llm_p = ROOT / "results" / "statistics" / "t6_real_llm_simulator_test.json"
     llm_info = json.loads(llm_p.read_text()) if llm_p.exists() else {}
 
     return {
@@ -152,8 +152,8 @@ def benchmark_latency(wm_base, du_scale: float, test_arr: dict, device: torch.de
 def main():
     t0 = time.time()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    ckpt_dir = ROOT / "06_checkpoints" / "wm_v4_stageB4"
-    out_path = ROOT / "07_results" / "statistics" / "vldb_supplementary_5seed.json"
+    ckpt_dir = ROOT / "checkpoints" / "wm_v4_stageB4"
+    out_path = ROOT / "results" / "statistics" / "vldb_supplementary_5seed.json"
 
     # Preload bundles once
     bundles = {}

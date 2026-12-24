@@ -22,9 +22,9 @@ FIG_W, FIG_H = 14.4, 7.6
 ASPECT = FIG_W / FIG_H  # height = width * ASPECT for true geometric circles
 
 ROOT = Path(__file__).resolve().parents[2]
-FIG_DIR = ROOT / "07_results" / "figures"
+FIG_DIR = ROOT / "results" / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
-ART_FIG_DIR = Path("/root/fsas/home/guonanpu/.gemini/antigravity/brain/c639b238-8e08-4739-b005-12fbb9190346/figures")
+ART_FIG_DIR = ROOT / "results" / "figures"
 ART_FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams["font.family"] = "sans-serif"

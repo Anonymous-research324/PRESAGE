@@ -21,9 +21,9 @@ from sklearn.metrics import roc_auc_score
 import torch
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "03_code"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "synthetic"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "real_world"))
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "experiments" / "synthetic"))
+sys.path.insert(0, str(ROOT / "experiments" / "real_world"))
 
 from ops import apply_operation, compute_cell_fix_harm
 from run_complete_t5_to_t10 import _smart_table_pair_to_tensors
@@ -35,8 +35,8 @@ REAL_TABLES = ["hospital", "flights", "beers", "rayyan", "movies"]
 
 
 def _build_real_error_tensors() -> Dict[str, Any]:
-    eval_json = json.loads((ROOT / "04_data" / "processed" / "t5_real_errors_eval.json").read_text(encoding="utf-8"))
-    real_dir = ROOT / "04_data" / "real_errors"
+    eval_json = json.loads((ROOT / "data" / "processed" / "t5_real_errors_eval.json").read_text(encoding="utf-8"))
+    real_dir = ROOT / "data" / "real_errors"
 
     per_table = {}
     for name in REAL_TABLES:
@@ -90,7 +90,7 @@ def main():
     t0 = time.time()
     proto = json.loads((ROOT / "confirmed_experiment_protocol.json").read_text(encoding="utf-8"))
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    ckpt_dir = ROOT / "06_checkpoints" / "wm_v2_stageB2"
+    ckpt_dir = ROOT / "checkpoints" / "wm_v2_stageB2"
 
     print("[RealErrEval] Building tensors for 5 Raha/Baran real-error tables...", flush=True)
     per_table = _build_real_error_tensors()
@@ -164,9 +164,9 @@ def main():
         "summary": summary,
         "per_seed": per_seed,
     }
-    out_p = ROOT / "07_results" / "statistics" / "real_error_5tables_5seed_eval.json"
+    out_p = ROOT / "results" / "statistics" / "real_error_5tables_5seed_eval.json"
     out_p.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
-    (ROOT / "10_logs" / "real_error_5tables_5seed_eval.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    (ROOT / "logs" / "real_error_5tables_5seed_eval.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(summary, indent=2, ensure_ascii=False), flush=True)
 
 

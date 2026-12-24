@@ -25,9 +25,9 @@ from sklearn.model_selection import train_test_split
 import torch
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "03_code"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "synthetic"))
-sys.path.insert(0, str(ROOT / "05_experiments" / "real_world"))
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "experiments" / "synthetic"))
+sys.path.insert(0, str(ROOT / "experiments" / "real_world"))
 
 from build_and_train_wm_v3 import GLOBAL_STAT_DIM, extract_global_diff_stats
 from build_and_train_wm_v4 import CrossCandidateWorldModelV4, add_within_table_relative_stats
@@ -44,12 +44,12 @@ from prior.generator import _table_pair_to_tensors, inject_errors
 from run_tabiclv2_downstream import _eval_tabicl
 from train_and_eval_gate1 import _git_commit
 
-SHARD_DIR = ROOT / "07_results" / "statistics" / "vldb_timing_shards"
-OUT_PATH = ROOT / "07_results" / "statistics" / "vldb_aligned_timing.json"
+SHARD_DIR = ROOT / "results" / "statistics" / "vldb_timing_shards"
+OUT_PATH = ROOT / "results" / "statistics" / "vldb_aligned_timing.json"
 
 
 def _time_presage_gpu_scoring(device: torch.device) -> Dict[str, float]:
-    ckpt = torch.load(ROOT / "06_checkpoints" / "wm_v4_stageB4" / "wm_v4_96k_seed42.pt", map_location="cpu", weights_only=False)
+    ckpt = torch.load(ROOT / "checkpoints" / "wm_v4_stageB4" / "wm_v4_96k_seed42.pt", map_location="cpu", weights_only=False)
     du_scale = float(ckpt["du_scale"])
     wm = CrossCandidateWorldModelV4(
         in_features=7, global_stat_dim=GLOBAL_STAT_DIM * 2, d_model=384, n_heads=8, n_layers=6, dropout=0.1
@@ -100,8 +100,8 @@ def _time_presage_gpu_scoring(device: torch.device) -> Dict[str, float]:
 def run_shard(shard_idx: int, num_shards: int):
     t_all = time.time()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    proc_dir = ROOT / "04_data" / "processed"
-    cc18_dir = ROOT / "04_data" / "openml_cc18"
+    proc_dir = ROOT / "data" / "processed"
+    cc18_dir = ROOT / "data" / "openml_cc18"
     test_meta = json.loads((proc_dir / "t5_test_benchmark_LOCKED.json").read_text(encoding="utf-8"))
 
     gpu_scores = _time_presage_gpu_scoring(device) if shard_idx == 0 else None
@@ -116,7 +116,7 @@ def run_shard(shard_idx: int, num_shards: int):
     for t_idx, t_entry in my_tables:
         tname = t_entry["table_name"]
         target_col = t_entry["target_col"]
-        csv_path = (ROOT / "04_data" / "oulad" / "oulad_student_table.csv") if tname == "oulad_student" else (cc18_dir / f"{tname}.csv")
+        csv_path = (ROOT / "data" / "oulad" / "oulad_student_table.csv") if tname == "oulad_student" else (cc18_dir / f"{tname}.csv")
         df = pd.read_csv(csv_path).dropna(subset=[target_col]).reset_index(drop=True)
         if len(df) > 5000:
             df, _ = train_test_split(df, train_size=5000, random_state=base_seed, stratify=df[target_col])

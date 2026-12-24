@@ -1,7 +1,7 @@
 """
 Publication-Grade Experiment Figure Generator (`plot_all_experiments.py`):
-Reads 100% of numbers directly from audited JSON run manifests in `07_results/statistics/`
-and `05_experiments/synthetic/`, generating 8 clean figures (Exp 1 to Exp 8) into `07_results/figures/`.
+Reads 100% of numbers directly from audited JSON run manifests in `results/statistics/`
+and `experiments/synthetic/`, generating 8 clean figures (Exp 1 to Exp 8) into `results/figures/`.
 """
 
 from __future__ import annotations
@@ -16,11 +16,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-STATS = ROOT / "07_results" / "statistics"
-FIG_DIR = ROOT / "07_results" / "figures"
+STATS = ROOT / "results" / "statistics"
+FIG_DIR = ROOT / "results" / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
-ART_FIG_DIR = Path("/root/fsas/home/guonanpu/.gemini/antigravity/brain/c639b238-8e08-4739-b005-12fbb9190346/figures")
+ART_FIG_DIR = ROOT / "results" / "figures"
 ART_FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
@@ -53,7 +53,7 @@ def _save(fig, name: str):
 
 
 def main():
-    g1_b2 = json.loads((ROOT / "05_experiments" / "synthetic" / "gate1_stageB2_5seed_summary.json").read_text())
+    g1_b2 = json.loads((ROOT / "experiments" / "synthetic" / "gate1_stageB2_5seed_summary.json").read_text())
     v2_g = json.loads((STATS / "phase2_gate2_gate3_complete_5seed.json").read_text())["per_seed"]
     v2_t = json.loads((STATS / "phase2_tabiclv2_5seed.json").read_text())["per_seed"]
     v3 = json.loads((STATS / "wm_v3_stageB3_complete_5seed.json").read_text())["per_seed"]
@@ -68,8 +68,8 @@ def main():
     t9_4 = json.loads((STATS / "t9_4_beam_search_depth3_5seed.json").read_text())["per_seed"]
 
     # Load wm_v4 Gate 1 5-seed logs
-    v4_g1 = [json.loads((ROOT / "06_checkpoints" / "wm_v4_stageB4" / f"gate1_v4_seed{s}.json").read_text()) for s in [42, 1024, 2025, 3407, 7777]]
-    v3_g1 = [json.loads((ROOT / "06_checkpoints" / "wm_v3_stageB3" / f"gate1_v3_seed{s}.json").read_text()) for s in [42, 1024, 2025, 3407, 7777]]
+    v4_g1 = [json.loads((ROOT / "checkpoints" / "wm_v4_stageB4" / f"gate1_v4_seed{s}.json").read_text()) for s in [42, 1024, 2025, 3407, 7777]]
+    v3_g1 = [json.loads((ROOT / "checkpoints" / "wm_v3_stageB3" / f"gate1_v3_seed{s}.json").read_text()) for s in [42, 1024, 2025, 3407, 7777]]
 
     # ------------------------------------------------------------------
     # Exp 1: Gate 1 Synthetic In-Dist & Held-Out O5/O7 (Paired WM vs Diff vs Random)
