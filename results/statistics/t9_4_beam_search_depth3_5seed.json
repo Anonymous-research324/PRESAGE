@@ -1,0 +1,94 @@
+{
+  "run_id": "t9_4_beam_search_depth3_5seed",
+  "stage": "bonus_t9",
+  "protocol_sha256": "be30f4ca6426d918505ea640c9797de9afc929fed07666895b4fdd23e18dbbb7",
+  "git_commit": "b1e5726",
+  "n_seeds": 5,
+  "per_seed": [
+    {
+      "seed": 42,
+      "n_dirty_tables": 20,
+      "wall_time_sec": 429.29,
+      "greedy_depth1": {
+        "mean_gain": -0.000582,
+        "harm_rate": 0.1
+      },
+      "beam_depth2": {
+        "mean_gain": -0.000605,
+        "harm_rate": 0.1
+      },
+      "beam_depth3": {
+        "mean_gain": -0.000689,
+        "harm_rate": 0.1
+      }
+    },
+    {
+      "seed": 1024,
+      "n_dirty_tables": 20,
+      "wall_time_sec": 422.56,
+      "greedy_depth1": {
+        "mean_gain": -0.000963,
+        "harm_rate": 0.65
+      },
+      "beam_depth2": {
+        "mean_gain": -0.010272,
+        "harm_rate": 0.55
+      },
+      "beam_depth3": {
+        "mean_gain": -0.009552,
+        "harm_rate": 0.55
+      }
+    },
+    {
+      "seed": 2025,
+      "n_dirty_tables": 20,
+      "wall_time_sec": 433.61,
+      "greedy_depth1": {
+        "mean_gain": -0.001349,
+        "harm_rate": 0.6
+      },
+      "beam_depth2": {
+        "mean_gain": -0.013321,
+        "harm_rate": 0.55
+      },
+      "beam_depth3": {
+        "mean_gain": -0.013754,
+        "harm_rate": 0.55
+      }
+    },
+    {
+      "seed": 3407,
+      "n_dirty_tables": 20,
+      "wall_time_sec": 426.63,
+      "greedy_depth1": {
+        "mean_gain": -0.000338,
+        "harm_rate": 0.5
+      },
+      "beam_depth2": {
+        "mean_gain": -0.008903,
+        "harm_rate": 0.5
+      },
+      "beam_depth3": {
+        "mean_gain": -0.011227,
+        "harm_rate": 0.4
+      }
+    },
+    {
+      "seed": 7777,
+      "n_dirty_tables": 20,
+      "wall_time_sec": 423.6,
+      "greedy_depth1": {
+        "mean_gain": 0.00143,
+        "harm_rate": 0.4
+      },
+      "beam_depth2": {
+        "mean_gain": -0.001373,
+        "harm_rate": 0.45
+      },
+      "beam_depth3": {
+        "mean_gain": -0.002465,
+        "harm_rate": 0.4
+      }
+    }
+  ]
+}

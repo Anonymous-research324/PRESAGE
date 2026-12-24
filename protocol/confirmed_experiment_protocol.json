@@ -1,0 +1,139 @@
+{
+  "schema_version": "0.9.0",
+  "revision": 1,
+  "variables": [
+    {
+      "id": "ablations",
+      "category": "ablation",
+      "authority": "user_confirmed",
+      "value": [
+        "paired_vs_table_to_metric_diff",
+        "heldout_ops_O5_O7_and_heldout_errors",
+        "with_vs_without_conformal_abstention",
+        "gbdt_vs_tabiclv2_downstream_conditioning"
+      ],
+      "source": "Taskbook v2 H1/H2/5.1/5.4 + User Confirmation 2026-11-24",
+      "status": "confirmed"
+    },
+    {
+      "id": "baselines",
+      "category": "baselines",
+      "authority": "taskbook_required",
+      "value": [
+        "real_execution_oracle",
+        "dirty_val_proxy",
+        "table_to_metric_diff",
+        "llm_simulator",
+        "fixed_rules",
+        "trial_and_error",
+        "comet_if_open_code"
+      ],
+      "source": "Taskbook v2 Section 6.1 + User Confirmation 2026-11-24",
+      "status": "confirmed"
+    },
+    {
+      "id": "datasets",
+      "category": "datasets",
+      "authority": "taskbook_required",
+      "value": {
+        "synthetic_stage1_samples": 10000,
+        "synthetic_full_target": 200000,
+        "synthetic_clean_test_rows": 200,
+        "synthetic_op_sampling": "70pct_error_matched_30pct_random_or_noop",
+        "openml_cc18_count": 29,
+        "oulad_count": 1,
+        "val_test_split": "10_val_20_test_oulad_in_test",
+        "real_error_tables": [
+          "Hospital",
+          "Flights",
+          "Beers",
+          "Rayyan",
+          "Movies"
+        ]
+      },
+      "source": "Taskbook v2 Section 5.1 + User Confirmation 2026-11-24",
+      "status": "confirmed"
+    },
+    {
+      "id": "metrics",
+      "category": "metrics",
+      "authority": "taskbook_required",
+      "value": [
+        "spearman_delta_u",
+        "help_harm_accuracy",
+        "cell_pfix_auroc",
+        "pi90_empirical_coverage",
+        "decision_gain_ratio_to_oracle",
+        "real_executions_at_90pct_trial_gain",
+        "harm_rate_at_70pct_coverage"
+      ],
+      "source": "Taskbook v2 Section 4.2 & 6.2",
+      "status": "confirmed"
+    },
+    {
+      "id": "model_hyperparameters",
+      "category": "parameter",
+      "authority": "user_confirmed",
+      "value": {
+        "formal_scratch_model": {
+          "d_model": 384,
+          "n_heads": 8,
+          "n_layers": 6,
+          "params_approx": "16M"
+        },
+        "formal_finetune_backbone": "TabICLv2",
+        "quantiles": [
+          0.05,
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9,
+          0.95
+        ],
+        "lr": 0.0003,
+        "batch_size": 16,
+        "gpu_id": 1
+      },
+      "source": "Taskbook v2 Section 5.4 + User Confirmation 2026-11-24",
+      "status": "confirmed"
+    },
+    {
+      "id": "robustness",
+      "category": "robustness",
+      "authority": "user_confirmed",
+      "value": [
+        "error_rate_sweep_3_configs_per_table",
+        "unseen_operation_types_O5_O7",
+        "unseen_error_mechanisms_fd_and_label",
+        "real_errors_5_raha_baran_tables"
+      ],
+      "source": "Taskbook v2 Section 5.1 + User Confirmation 2026-11-24",
+      "status": "confirmed"
+    },
+    {
+      "id": "seeds",
+      "category": "seeds",
+      "authority": "user_confirmed",
+      "value": [
+        42,
+        1024,
+        2025,
+        3407,
+        7777
+      ],
+      "source": "User Confirmation 2026-11-24 (>=5 seeds per Taskbook 6.2)",
+      "status": "confirmed"
+    }
+  ],
+  "experiment_families": [
+    "comparison",
+    "ablation",
+    "parameter",
+    "robustness",
+    "efficiency"
+  ],
+  "status": "frozen",
+  "frozen_at": "2026-11-24T12:27:32Z",
+  "sha256": "be30f4ca6426d918505ea640c9797de9afc929fed07666895b4fdd23e18dbbb7"
+}

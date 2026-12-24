@@ -1,0 +1,85 @@
+{
+  "val_tables": [
+    "openml_1049_pc4",
+    "openml_1053_jm1",
+    "openml_1063_kc2",
+    "openml_1462_banknote-authentication",
+    "openml_1489_phoneme",
+    "openml_1494_qsar-biodeg",
+    "openml_1510_wdbc",
+    "openml_29_credit-approval",
+    "openml_32_pendigits",
+    "openml_54_vehicle"
+  ],
+  "test_tables": [
+    "openml_1050_pc3",
+    "openml_1067_kc1",
+    "openml_1068_pc1",
+    "openml_11_balance-scale",
+    "openml_1480_ilpd",
+    "openml_1497_wall-robot-navigation",
+    "openml_151_electricity",
+    "openml_1590_adult",
+    "openml_15_breast-w",
+    "openml_182_satimage",
+    "openml_188_eucalyptus",
+    "openml_18_mfeat-morphological",
+    "openml_23_cmc",
+    "openml_31_credit-g",
+    "openml_37_diabetes",
+    "openml_38_sick",
+    "openml_3_kr-vs-kp",
+    "openml_469_analcatdata_dmft",
+    "openml_50_tic-tac-toe",
+    "oulad_student"
+  ],
+  "oulad_in_test": true,
+  "n_val": 10,
+  "n_test": 20,
+  "error_configs": [
+    {
+      "name": "cfg1_missing_outlier",
+      "errors": [
+        [
+          "mcar_missing",
+          0.14
+        ],
+        [
+          "numeric_outlier",
+          0.07
+        ]
+      ]
+    },
+    {
+      "name": "cfg2_mar_format_dup",
+      "errors": [
+        [
+          "mar_missing",
+          0.16
+        ],
+        [
+          "format_unit_error",
+          0.18
+        ],
+        [
+          "duplicate_rows",
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "cfg3_mnar_label",
+      "errors": [
+        [
+          "mnar_missing",
+          0.15
+        ],
+        [
+          "label_error",
+          0.12
+        ]
+      ]
+    }
+  ],
+  "split_sha256": "d6e52f3cf3e4aa83d424b7529b1beb9a99ecf6c256219929e582e7d01d1ce272"
+}

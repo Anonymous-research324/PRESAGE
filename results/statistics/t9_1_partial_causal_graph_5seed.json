@@ -1,0 +1,239 @@
+{
+  "run_id": "t9_1_partial_causal_graph_5seed",
+  "stage": "bonus_t9",
+  "protocol_sha256": "be30f4ca6426d918505ea640c9797de9afc929fed07666895b4fdd23e18dbbb7",
+  "git_commit": "f9d8f34",
+  "n_seeds": 5,
+  "per_seed": [
+    {
+      "seed": 42,
+      "wall_time_sec": 278.91,
+      "results": {
+        "indist_60tables": {
+          "full_graph": {
+            "spearman_mean": 0.1408,
+            "help_harm_acc": 0.549
+          },
+          "half_graph": {
+            "spearman_mean": 0.1393,
+            "help_harm_acc": 0.549
+          },
+          "no_graph": {
+            "spearman_mean": 0.1408,
+            "help_harm_acc": 0.549
+          },
+          "wrong_graph": {
+            "spearman_mean": 0.1371,
+            "help_harm_acc": 0.549
+          },
+          "p_full_gt_no": 0.70351,
+          "p_full_gt_wrong": 0.067752
+        },
+        "heldout_O5_O7_40tables": {
+          "full_graph": {
+            "spearman_mean": -0.0841,
+            "help_harm_acc": 0.4937
+          },
+          "half_graph": {
+            "spearman_mean": -0.0805,
+            "help_harm_acc": 0.4937
+          },
+          "no_graph": {
+            "spearman_mean": -0.0841,
+            "help_harm_acc": 0.4937
+          },
+          "wrong_graph": {
+            "spearman_mean": -0.0804,
+            "help_harm_acc": 0.4937
+          },
+          "p_full_gt_no": 1.0,
+          "p_full_gt_wrong": 0.719505
+        }
+      }
+    },
+    {
+      "seed": 1024,
+      "wall_time_sec": 275.17,
+      "results": {
+        "indist_60tables": {
+          "full_graph": {
+            "spearman_mean": 0.1388,
+            "help_harm_acc": 0.5699
+          },
+          "half_graph": {
+            "spearman_mean": 0.1381,
+            "help_harm_acc": 0.5734
+          },
+          "no_graph": {
+            "spearman_mean": 0.1415,
+            "help_harm_acc": 0.5734
+          },
+          "wrong_graph": {
+            "spearman_mean": 0.1384,
+            "help_harm_acc": 0.5734
+          },
+          "p_full_gt_no": 0.841345,
+          "p_full_gt_wrong": 0.11214
+        },
+        "heldout_O5_O7_40tables": {
+          "full_graph": {
+            "spearman_mean": -0.0279,
+            "help_harm_acc": 0.4873
+          },
+          "half_graph": {
+            "spearman_mean": -0.026,
+            "help_harm_acc": 0.4873
+          },
+          "no_graph": {
+            "spearman_mean": -0.0279,
+            "help_harm_acc": 0.4873
+          },
+          "wrong_graph": {
+            "spearman_mean": -0.026,
+            "help_harm_acc": 0.4873
+          },
+          "p_full_gt_no": 1.0,
+          "p_full_gt_wrong": 0.636104
+        }
+      }
+    },
+    {
+      "seed": 2025,
+      "wall_time_sec": 268.63,
+      "results": {
+        "indist_60tables": {
+          "full_graph": {
+            "spearman_mean": 0.1548,
+            "help_harm_acc": 0.549
+          },
+          "half_graph": {
+            "spearman_mean": 0.1488,
+            "help_harm_acc": 0.549
+          },
+          "no_graph": {
+            "spearman_mean": 0.1556,
+            "help_harm_acc": 0.549
+          },
+          "wrong_graph": {
+            "spearman_mean": 0.1467,
+            "help_harm_acc": 0.549
+          },
+          "p_full_gt_no": 0.841345,
+          "p_full_gt_wrong": 0.017883
+        },
+        "heldout_O5_O7_40tables": {
+          "full_graph": {
+            "spearman_mean": -0.0706,
+            "help_harm_acc": 0.5253
+          },
+          "half_graph": {
+            "spearman_mean": -0.0712,
+            "help_harm_acc": 0.5253
+          },
+          "no_graph": {
+            "spearman_mean": -0.0704,
+            "help_harm_acc": 0.5253
+          },
+          "wrong_graph": {
+            "spearman_mean": -0.0663,
+            "help_harm_acc": 0.5253
+          },
+          "p_full_gt_no": 0.841345,
+          "p_full_gt_wrong": 0.776976
+        }
+      }
+    },
+    {
+      "seed": 3407,
+      "wall_time_sec": 272.91,
+      "results": {
+        "indist_60tables": {
+          "full_graph": {
+            "spearman_mean": 0.1669,
+            "help_harm_acc": 0.5594
+          },
+          "half_graph": {
+            "spearman_mean": 0.1568,
+            "help_harm_acc": 0.5594
+          },
+          "no_graph": {
+            "spearman_mean": 0.1669,
+            "help_harm_acc": 0.5594
+          },
+          "wrong_graph": {
+            "spearman_mean": 0.1626,
+            "help_harm_acc": 0.5594
+          },
+          "p_full_gt_no": 1.0,
+          "p_full_gt_wrong": 0.059298
+        },
+        "heldout_O5_O7_40tables": {
+          "full_graph": {
+            "spearman_mean": -0.0667,
+            "help_harm_acc": 0.5063
+          },
+          "half_graph": {
+            "spearman_mean": -0.068,
+            "help_harm_acc": 0.5063
+          },
+          "no_graph": {
+            "spearman_mean": -0.0667,
+            "help_harm_acc": 0.5063
+          },
+          "wrong_graph": {
+            "spearman_mean": -0.0646,
+            "help_harm_acc": 0.5063
+          },
+          "p_full_gt_no": 1.0,
+          "p_full_gt_wrong": 0.649575
+        }
+      }
+    },
+    {
+      "seed": 7777,
+      "wall_time_sec": 277.53,
+      "results": {
+        "indist_60tables": {
+          "full_graph": {
+            "spearman_mean": 0.1352,
+            "help_harm_acc": 0.542
+          },
+          "half_graph": {
+            "spearman_mean": 0.13,
+            "help_harm_acc": 0.542
+          },
+          "no_graph": {
+            "spearman_mean": 0.1352,
+            "help_harm_acc": 0.542
+          },
+          "wrong_graph": {
+            "spearman_mean": 0.1277,
+            "help_harm_acc": 0.542
+          },
+          "p_full_gt_no": 1.0,
+          "p_full_gt_wrong": 0.03414
+        },
+        "heldout_O5_O7_40tables": {
+          "full_graph": {
+            "spearman_mean": -0.0859,
+            "help_harm_acc": 0.462
+          },
+          "half_graph": {
+            "spearman_mean": -0.082,
+            "help_harm_acc": 0.462
+          },
+          "no_graph": {
+            "spearman_mean": -0.0859,
+            "help_harm_acc": 0.462
+          },
+          "wrong_graph": {
+            "spearman_mean": -0.081,
+            "help_harm_acc": 0.462
+          },
+          "p_full_gt_no": 1.0,
+          "p_full_gt_wrong": 0.911838
+        }
+      }
+    }
+  ]
+}

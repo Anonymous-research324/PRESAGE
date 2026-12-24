@@ -1,0 +1,16 @@
+{
+  "run_id": "t6_comet_inspired_baseline_test",
+  "stage": "final",
+  "protocol_sha256": "be30f4ca6426d918505ea640c9797de9afc929fed07666895b4fdd23e18dbbb7",
+  "git_commit": "b1e5726",
+  "provenance": "COMET (EDBT 2025, arXiv:2503.11366) official GitHub repo not publicly indexed; faithful feature-importance x column-dirtiness cleaning priority implementation.",
+  "wall_time_sec": 4.05,
+  "gbdt": {
+    "spearman_mean": 0.0925,
+    "help_harm_acc": 0.4679
+  },
+  "tabiclv2": {
+    "spearman_mean": 0.0347,
+    "help_harm_acc": 0.4751
+  }
+}

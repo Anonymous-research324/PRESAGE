@@ -1,0 +1,722 @@
+[
+  {
+    "did": 3,
+    "name": "kr-vs-kp",
+    "n_instances": 3196,
+    "n_features": 37,
+    "n_classes": 2,
+    "minority_pct": 47.78,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 6,
+    "name": "letter",
+    "n_instances": 20000,
+    "n_features": 17,
+    "n_classes": 26,
+    "minority_pct": 3.67,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 11,
+    "name": "balance-scale",
+    "n_instances": 625,
+    "n_features": 5,
+    "n_classes": 3,
+    "minority_pct": 7.84,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 12,
+    "name": "mfeat-factors",
+    "n_instances": 2000,
+    "n_features": 217,
+    "n_classes": 10,
+    "minority_pct": 10.0,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 14,
+    "name": "mfeat-fourier",
+    "n_instances": 2000,
+    "n_features": 77,
+    "n_classes": 10,
+    "minority_pct": 10.0,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 15,
+    "name": "breast-w",
+    "n_instances": 699,
+    "n_features": 10,
+    "n_classes": 2,
+    "minority_pct": 34.48,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 16,
+    "name": "mfeat-karhunen",
+    "n_instances": 2000,
+    "n_features": 65,
+    "n_classes": 10,
+    "minority_pct": 10.0,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 18,
+    "name": "mfeat-morphological",
+    "n_instances": 2000,
+    "n_features": 7,
+    "n_classes": 10,
+    "minority_pct": 10.0,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 22,
+    "name": "mfeat-zernike",
+    "n_instances": 2000,
+    "n_features": 48,
+    "n_classes": 10,
+    "minority_pct": 10.0,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 23,
+    "name": "cmc",
+    "n_instances": 1473,
+    "n_features": 10,
+    "n_classes": 3,
+    "minority_pct": 22.61,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 28,
+    "name": "optdigits",
+    "n_instances": 5620,
+    "n_features": 65,
+    "n_classes": 10,
+    "minority_pct": 9.86,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 29,
+    "name": "credit-approval",
+    "n_instances": 690,
+    "n_features": 16,
+    "n_classes": 2,
+    "minority_pct": 44.49,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 31,
+    "name": "credit-g",
+    "n_instances": 1000,
+    "n_features": 21,
+    "n_classes": 2,
+    "minority_pct": 30.0,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 32,
+    "name": "pendigits",
+    "n_instances": 10992,
+    "n_features": 17,
+    "n_classes": 10,
+    "minority_pct": 9.6,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 37,
+    "name": "diabetes",
+    "n_instances": 768,
+    "n_features": 9,
+    "n_classes": 2,
+    "minority_pct": 34.9,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 44,
+    "name": "spambase",
+    "n_instances": 4601,
+    "n_features": 58,
+    "n_classes": 2,
+    "minority_pct": 39.4,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 46,
+    "name": "splice",
+    "n_instances": 3190,
+    "n_features": 61,
+    "n_classes": 3,
+    "minority_pct": 24.04,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 50,
+    "name": "tic-tac-toe",
+    "n_instances": 958,
+    "n_features": 10,
+    "n_classes": 2,
+    "minority_pct": 34.66,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 54,
+    "name": "vehicle",
+    "n_instances": 846,
+    "n_features": 19,
+    "n_classes": 4,
+    "minority_pct": 23.52,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 151,
+    "name": "electricity",
+    "n_instances": 45312,
+    "n_features": 9,
+    "n_classes": 2,
+    "minority_pct": 42.45,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 182,
+    "name": "satimage",
+    "n_instances": 6430,
+    "n_features": 37,
+    "n_classes": 6,
+    "minority_pct": 9.72,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 188,
+    "name": "eucalyptus",
+    "n_instances": 736,
+    "n_features": 20,
+    "n_classes": 5,
+    "minority_pct": 14.27,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 38,
+    "name": "sick",
+    "n_instances": 3772,
+    "n_features": 30,
+    "n_classes": 2,
+    "minority_pct": 6.12,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 307,
+    "name": "vowel",
+    "n_instances": 990,
+    "n_features": 13,
+    "n_classes": 11,
+    "minority_pct": 9.09,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 300,
+    "name": "isolet",
+    "n_instances": 7797,
+    "n_features": 618,
+    "n_classes": 26,
+    "minority_pct": 3.82,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 458,
+    "name": "analcatdata_authorship",
+    "n_instances": 841,
+    "n_features": 71,
+    "n_classes": 4,
+    "minority_pct": 6.54,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 469,
+    "name": "analcatdata_dmft",
+    "n_instances": 797,
+    "n_features": 5,
+    "n_classes": 6,
+    "minority_pct": 15.43,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 554,
+    "name": "mnist_784",
+    "n_instances": 70000,
+    "n_features": 785,
+    "n_classes": 10,
+    "minority_pct": 9.02,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 1049,
+    "name": "pc4",
+    "n_instances": 1458,
+    "n_features": 38,
+    "n_classes": 2,
+    "minority_pct": 12.21,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 1050,
+    "name": "pc3",
+    "n_instances": 1563,
+    "n_features": 38,
+    "n_classes": 2,
+    "minority_pct": 10.24,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 1053,
+    "name": "jm1",
+    "n_instances": 10885,
+    "n_features": 22,
+    "n_classes": 2,
+    "minority_pct": 19.35,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 1063,
+    "name": "kc2",
+    "n_instances": 522,
+    "n_features": 22,
+    "n_classes": 2,
+    "minority_pct": 20.5,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 1067,
+    "name": "kc1",
+    "n_instances": 2109,
+    "n_features": 22,
+    "n_classes": 2,
+    "minority_pct": 15.46,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 1068,
+    "name": "pc1",
+    "n_instances": 1109,
+    "n_features": 22,
+    "n_classes": 2,
+    "minority_pct": 6.94,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 1590,
+    "name": "adult",
+    "n_instances": 48842,
+    "n_features": 15,
+    "n_classes": 2,
+    "minority_pct": 23.93,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 4134,
+    "name": "Bioresponse",
+    "n_instances": 3751,
+    "n_features": 1777,
+    "n_classes": 2,
+    "minority_pct": 45.77,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 1510,
+    "name": "wdbc",
+    "n_instances": 569,
+    "n_features": 31,
+    "n_classes": 2,
+    "minority_pct": 37.26,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 1489,
+    "name": "phoneme",
+    "n_instances": 5404,
+    "n_features": 6,
+    "n_classes": 2,
+    "minority_pct": 29.35,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 1494,
+    "name": "qsar-biodeg",
+    "n_instances": 1055,
+    "n_features": 42,
+    "n_classes": 2,
+    "minority_pct": 33.74,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 1497,
+    "name": "wall-robot-navigation",
+    "n_instances": 5456,
+    "n_features": 25,
+    "n_classes": 4,
+    "minority_pct": 6.01,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 1501,
+    "name": "semeion",
+    "n_instances": 1593,
+    "n_features": 257,
+    "n_classes": 10,
+    "minority_pct": 9.73,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 1480,
+    "name": "ilpd",
+    "n_instances": 583,
+    "n_features": 11,
+    "n_classes": 2,
+    "minority_pct": 28.64,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 1485,
+    "name": "madelon",
+    "n_instances": 2600,
+    "n_features": 501,
+    "n_classes": 2,
+    "minority_pct": 50.0,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 1486,
+    "name": "nomao",
+    "n_instances": 34465,
+    "n_features": 119,
+    "n_classes": 2,
+    "minority_pct": 28.56,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 1487,
+    "name": "ozone-level-8hr",
+    "n_instances": 2534,
+    "n_features": 73,
+    "n_classes": 2,
+    "minority_pct": 6.31,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 1468,
+    "name": "cnae-9",
+    "n_instances": 1080,
+    "n_features": 857,
+    "n_classes": 9,
+    "minority_pct": 11.11,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 1475,
+    "name": "first-order-theorem-proving",
+    "n_instances": 6118,
+    "n_features": 52,
+    "n_classes": 6,
+    "minority_pct": 7.94,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 1462,
+    "name": "banknote-authentication",
+    "n_instances": 1372,
+    "n_features": 5,
+    "n_classes": 2,
+    "minority_pct": 44.46,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 1464,
+    "name": "blood-transfusion-service-center",
+    "n_instances": 748,
+    "n_features": 5,
+    "n_classes": 2,
+    "minority_pct": 23.8,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 4534,
+    "name": "PhishingWebsites",
+    "n_instances": 11055,
+    "n_features": 31,
+    "n_classes": 2,
+    "minority_pct": 44.31,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 6332,
+    "name": "cylinder-bands",
+    "n_instances": 540,
+    "n_features": 40,
+    "n_classes": 2,
+    "minority_pct": 42.22,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 1461,
+    "name": "bank-marketing",
+    "n_instances": 45211,
+    "n_features": 17,
+    "n_classes": 2,
+    "minority_pct": 11.7,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 4538,
+    "name": "GesturePhaseSegmentationProcessed",
+    "n_instances": 9873,
+    "n_features": 33,
+    "n_classes": 5,
+    "minority_pct": 10.11,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 1478,
+    "name": "har",
+    "n_instances": 10299,
+    "n_features": 562,
+    "n_classes": 6,
+    "minority_pct": 13.65,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 23381,
+    "name": "dresses-sales",
+    "n_instances": 500,
+    "n_features": 13,
+    "n_classes": 2,
+    "minority_pct": 42.0,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 40499,
+    "name": "texture",
+    "n_instances": 5500,
+    "n_features": 41,
+    "n_classes": 11,
+    "minority_pct": 9.09,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 40668,
+    "name": "connect-4",
+    "n_instances": 67557,
+    "n_features": 43,
+    "n_classes": 3,
+    "minority_pct": 9.55,
+    "license": "public",
+    "eligible": true
+  },
+  {
+    "did": 40966,
+    "name": "MiceProtein",
+    "n_instances": 1080,
+    "n_features": 82,
+    "n_classes": 8,
+    "minority_pct": 9.72,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 40982,
+    "name": "steel-plates-fault",
+    "n_instances": 1941,
+    "n_features": 28,
+    "n_classes": 7,
+    "minority_pct": 2.83,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 40994,
+    "name": "climate-model-simulation-crashes",
+    "n_instances": 540,
+    "n_features": 21,
+    "n_classes": 2,
+    "minority_pct": 8.52,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 40983,
+    "name": "wilt",
+    "n_instances": 4839,
+    "n_features": 6,
+    "n_classes": 2,
+    "minority_pct": 5.39,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 40975,
+    "name": "car",
+    "n_instances": 1728,
+    "n_features": 7,
+    "n_classes": 4,
+    "minority_pct": 3.76,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 40984,
+    "name": "segment",
+    "n_instances": 2310,
+    "n_features": 20,
+    "n_classes": 7,
+    "minority_pct": 14.29,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 40979,
+    "name": "mfeat-pixel",
+    "n_instances": 2000,
+    "n_features": 241,
+    "n_classes": 10,
+    "minority_pct": 10.0,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 40996,
+    "name": "Fashion-MNIST",
+    "n_instances": 70000,
+    "n_features": 785,
+    "n_classes": 10,
+    "minority_pct": 10.0,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 41027,
+    "name": "jungle_chess_2pcs_raw_endgame_complete",
+    "n_instances": 44819,
+    "n_features": 7,
+    "n_classes": 3,
+    "minority_pct": 9.67,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 23517,
+    "name": "numerai28.6",
+    "n_instances": 96320,
+    "n_features": 22,
+    "n_classes": 2,
+    "minority_pct": 49.48,
+    "license": "Public",
+    "eligible": true
+  },
+  {
+    "did": 40923,
+    "name": "Devnagari-Script",
+    "n_instances": 92000,
+    "n_features": 1025,
+    "n_classes": 46,
+    "minority_pct": 2.17,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 40927,
+    "name": "CIFAR_10",
+    "n_instances": 60000,
+    "n_features": 3073,
+    "n_classes": 10,
+    "minority_pct": 10.0,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 40978,
+    "name": "Internet-Advertisements",
+    "n_instances": 3279,
+    "n_features": 1559,
+    "n_classes": 2,
+    "minority_pct": 14.0,
+    "license": "Public",
+    "eligible": false
+  },
+  {
+    "did": 40670,
+    "name": "dna",
+    "n_instances": 3186,
+    "n_features": 181,
+    "n_classes": 3,
+    "minority_pct": 24.01,
+    "license": "public",
+    "eligible": false
+  },
+  {
+    "did": 40701,
+    "name": "churn",
+    "n_instances": 5000,
+    "n_features": 21,
+    "n_classes": 2,
+    "minority_pct": 14.14,
+    "license": "public",
+    "eligible": true
+  }
+]

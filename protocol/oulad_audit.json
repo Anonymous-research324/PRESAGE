@@ -1,0 +1,29 @@
+{
+  "source": "Official UCI ML Repository ID 349 (Kuzilek et al., Scientific Data 2017, CC BY 4.0)",
+  "n_rows": 32593,
+  "n_cols": 18,
+  "n_courses": 7,
+  "n_presentations": 22,
+  "passed_rate": 0.472,
+  "columns": [
+    "code_module",
+    "code_presentation",
+    "gender",
+    "region",
+    "highest_education",
+    "imd_band",
+    "age_band",
+    "num_of_prev_attempts",
+    "studied_credits",
+    "disability",
+    "n_assessments_submitted",
+    "avg_assessment_score",
+    "min_assessment_score",
+    "max_assessment_score",
+    "vle_total_clicks",
+    "vle_active_days",
+    "vle_n_interactions",
+    "passed"
+  ],
+  "output_csv": "/root/fsas/home/guonanpu/projects/Word Model/04_data/oulad/oulad_student_table.csv"
+}

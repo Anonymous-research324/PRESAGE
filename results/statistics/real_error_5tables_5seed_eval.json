@@ -1,0 +1,347 @@
+{
+  "run_id": "real_error_5tables_5seed_eval",
+  "stage": "final",
+  "protocol_sha256": "be30f4ca6426d918505ea640c9797de9afc929fed07666895b4fdd23e18dbbb7",
+  "git_commit": "58a4c5b",
+  "wall_time_sec": 104.68,
+  "n_seeds": 5,
+  "summary": {
+    "hospital": {
+      "n_fix_spearman": {
+        "mean": 0.2893,
+        "std": 0.4702
+      },
+      "n_harm_spearman": {
+        "mean": 0.4071,
+        "std": 0.2957
+      },
+      "log_n_fix_mae": {
+        "mean": 0.4782,
+        "std": 0.1456
+      },
+      "log_n_harm_mae": {
+        "mean": 1.3063,
+        "std": 0.0401
+      },
+      "cell_pfix_auroc": {
+        "mean": 0.9213,
+        "std": 0.0803
+      }
+    },
+    "flights": {
+      "n_fix_spearman": {
+        "mean": 0.3051,
+        "std": 0.1168
+      },
+      "n_harm_spearman": {
+        "mean": 0.547,
+        "std": 0.2017
+      },
+      "log_n_fix_mae": {
+        "mean": 1.2688,
+        "std": 0.1168
+      },
+      "log_n_harm_mae": {
+        "mean": 3.0207,
+        "std": 0.0534
+      },
+      "cell_pfix_auroc": {
+        "mean": 0.8349,
+        "std": 0.0429
+      }
+    },
+    "beers": {
+      "n_fix_spearman": {
+        "mean": -0.0054,
+        "std": 0.1994
+      },
+      "n_harm_spearman": {
+        "mean": 0.386,
+        "std": 0.2154
+      },
+      "log_n_fix_mae": {
+        "mean": 0.8119,
+        "std": 0.1377
+      },
+      "log_n_harm_mae": {
+        "mean": 2.3772,
+        "std": 0.0333
+      },
+      "cell_pfix_auroc": {
+        "mean": 0.7821,
+        "std": 0.1238
+      }
+    },
+    "rayyan": {
+      "n_fix_spearman": {
+        "mean": 0.1316,
+        "std": 0.2776
+      },
+      "n_harm_spearman": {
+        "mean": 0.5533,
+        "std": 0.2378
+      },
+      "log_n_fix_mae": {
+        "mean": 0.556,
+        "std": 0.2035
+      },
+      "log_n_harm_mae": {
+        "mean": 2.581,
+        "std": 0.0672
+      },
+      "cell_pfix_auroc": {
+        "mean": 0.7244,
+        "std": 0.1471
+      }
+    },
+    "movies": {
+      "n_fix_spearman": {
+        "mean": 0.1391,
+        "std": 0.1073
+      },
+      "n_harm_spearman": {
+        "mean": 0.3538,
+        "std": 0.329
+      },
+      "log_n_fix_mae": {
+        "mean": 0.6726,
+        "std": 0.2686
+      },
+      "log_n_harm_mae": {
+        "mean": 4.1892,
+        "std": 0.1285
+      },
+      "cell_pfix_auroc": {
+        "mean": 0.8191,
+        "std": 0.1307
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "tables": {
+        "hospital": {
+          "n_ops": 39,
+          "n_fix_spearman": 0.6012,
+          "n_harm_spearman": 0.5042,
+          "log_n_fix_mae": 0.4297,
+          "log_n_harm_mae": 1.2644,
+          "cell_pfix_auroc": 0.9696
+        },
+        "flights": {
+          "n_ops": 37,
+          "n_fix_spearman": 0.0933,
+          "n_harm_spearman": 0.5957,
+          "log_n_fix_mae": 1.198,
+          "log_n_harm_mae": 2.9802,
+          "cell_pfix_auroc": 0.8579
+        },
+        "beers": {
+          "n_ops": 39,
+          "n_fix_spearman": 0.089,
+          "n_harm_spearman": 0.5549,
+          "log_n_fix_mae": 0.7438,
+          "log_n_harm_mae": 2.3254,
+          "cell_pfix_auroc": 0.8944
+        },
+        "rayyan": {
+          "n_ops": 39,
+          "n_fix_spearman": 0.3427,
+          "n_harm_spearman": 0.7802,
+          "log_n_fix_mae": 0.4302,
+          "log_n_harm_mae": 2.4983,
+          "cell_pfix_auroc": 0.854
+        },
+        "movies": {
+          "n_ops": 39,
+          "n_fix_spearman": 0.1629,
+          "n_harm_spearman": 0.6549,
+          "log_n_fix_mae": 0.5214,
+          "log_n_harm_mae": 3.9944,
+          "cell_pfix_auroc": 0.8865
+        }
+      }
+    },
+    {
+      "seed": 1024,
+      "tables": {
+        "hospital": {
+          "n_ops": 39,
+          "n_fix_spearman": 0.5999,
+          "n_harm_spearman": -0.1806,
+          "log_n_fix_mae": 0.4497,
+          "log_n_harm_mae": 1.3341,
+          "cell_pfix_auroc": 0.9549
+        },
+        "flights": {
+          "n_ops": 37,
+          "n_fix_spearman": 0.3518,
+          "n_harm_spearman": 0.2085,
+          "log_n_fix_mae": 1.3249,
+          "log_n_harm_mae": 3.0748,
+          "cell_pfix_auroc": 0.7772
+        },
+        "beers": {
+          "n_ops": 39,
+          "n_fix_spearman": 0.0233,
+          "n_harm_spearman": -0.0393,
+          "log_n_fix_mae": 0.9044,
+          "log_n_harm_mae": 2.3919,
+          "cell_pfix_auroc": 0.7649
+        },
+        "rayyan": {
+          "n_ops": 39,
+          "n_fix_spearman": 0.2798,
+          "n_harm_spearman": 0.101,
+          "log_n_fix_mae": 0.7827,
+          "log_n_harm_mae": 2.6396,
+          "cell_pfix_auroc": 0.6173
+        },
+        "movies": {
+          "n_ops": 39,
+          "n_fix_spearman": 0.0899,
+          "n_harm_spearman": -0.2674,
+          "log_n_fix_mae": 0.9033,
+          "log_n_harm_mae": 4.3704,
+          "cell_pfix_auroc": 0.8667
+        }
+      }
+    },
+    {
+      "seed": 2025,
+      "tables": {
+        "hospital": {
+          "n_ops": 39,
+          "n_fix_spearman": 0.6062,
+          "n_harm_spearman": 0.5818,
+          "log_n_fix_mae": 0.2456,
+          "log_n_harm_mae": 1.2572,
+          "cell_pfix_auroc": 0.969
+        },
+        "flights": {
+          "n_ops": 37,
+          "n_fix_spearman": 0.2705,
+          "n_harm_spearman": 0.7811,
+          "log_n_fix_mae": 1.1311,
+          "log_n_harm_mae": 3.034,
+          "cell_pfix_auroc": 0.825
+        },
+        "beers": {
+          "n_ops": 39,
+          "n_fix_spearman": 0.1611,
+          "n_harm_spearman": 0.4913,
+          "log_n_fix_mae": 0.629,
+          "log_n_harm_mae": 2.3741,
+          "cell_pfix_auroc": 0.9132
+        },
+        "rayyan": {
+          "n_ops": 39,
+          "n_fix_spearman": 0.4403,
+          "n_harm_spearman": 0.676,
+          "log_n_fix_mae": 0.2544,
+          "log_n_harm_mae": 2.6098,
+          "cell_pfix_auroc": 0.9436
+        },
+        "movies": {
+          "n_ops": 39,
+          "n_fix_spearman": 0.3261,
+          "n_harm_spearman": 0.5241,
+          "log_n_fix_mae": 0.2725,
+          "log_n_harm_mae": 4.2033,
+          "cell_pfix_auroc": 0.987
+        }
+      }
+    },
+    {
+      "seed": 3407,
+      "tables": {
+        "hospital": {
+          "n_ops": 39,
+          "n_fix_spearman": 0.2497,
+          "n_harm_spearman": 0.5978,
+          "log_n_fix_mae": 0.6531,
+          "log_n_harm_mae": 1.3143,
+          "cell_pfix_auroc": 0.9516
+        },
+        "flights": {
+          "n_ops": 37,
+          "n_fix_spearman": 0.3998,
+          "n_harm_spearman": 0.6974,
+          "log_n_fix_mae": 1.2237,
+          "log_n_harm_mae": 2.9396,
+          "cell_pfix_auroc": 0.9032
+        },
+        "beers": {
+          "n_ops": 39,
+          "n_fix_spearman": 0.0943,
+          "n_harm_spearman": 0.4667,
+          "log_n_fix_mae": 0.7579,
+          "log_n_harm_mae": 2.3672,
+          "cell_pfix_auroc": 0.7714
+        },
+        "rayyan": {
+          "n_ops": 39,
+          "n_fix_spearman": -0.2168,
+          "n_harm_spearman": 0.6614,
+          "log_n_fix_mae": 0.5365,
+          "log_n_harm_mae": 2.5031,
+          "cell_pfix_auroc": 0.5668
+        },
+        "movies": {
+          "n_ops": 39,
+          "n_fix_spearman": 0.1152,
+          "n_harm_spearman": 0.5396,
+          "log_n_fix_mae": 0.6416,
+          "log_n_harm_mae": 4.1127,
+          "cell_pfix_auroc": 0.7498
+        }
+      }
+    },
+    {
+      "seed": 7777,
+      "tables": {
+        "hospital": {
+          "n_ops": 39,
+          "n_fix_spearman": -0.6106,
+          "n_harm_spearman": 0.5321,
+          "log_n_fix_mae": 0.6128,
+          "log_n_harm_mae": 1.3615,
+          "cell_pfix_auroc": 0.7614
+        },
+        "flights": {
+          "n_ops": 37,
+          "n_fix_spearman": 0.41,
+          "n_harm_spearman": 0.4523,
+          "log_n_fix_mae": 1.4664,
+          "log_n_harm_mae": 3.0749,
+          "cell_pfix_auroc": 0.8112
+        },
+        "beers": {
+          "n_ops": 39,
+          "n_fix_spearman": -0.3946,
+          "n_harm_spearman": 0.4566,
+          "log_n_fix_mae": 1.0245,
+          "log_n_harm_mae": 2.4274,
+          "cell_pfix_auroc": 0.5667
+        },
+        "rayyan": {
+          "n_ops": 39,
+          "n_fix_spearman": -0.188,
+          "n_harm_spearman": 0.5478,
+          "log_n_fix_mae": 0.7763,
+          "log_n_harm_mae": 2.6544,
+          "cell_pfix_auroc": 0.6405
+        },
+        "movies": {
+          "n_ops": 39,
+          "n_fix_spearman": 0.0012,
+          "n_harm_spearman": 0.318,
+          "log_n_fix_mae": 1.0241,
+          "log_n_harm_mae": 4.2652,
+          "cell_pfix_auroc": 0.6054
+        }
+      }
+    }
+  ]
+}
