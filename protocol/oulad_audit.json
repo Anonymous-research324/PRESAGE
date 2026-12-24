@@ -25,5 +25,5 @@
     "vle_n_interactions",
     "passed"
   ],
-  "output_csv": "/root/fsas/home/guonanpu/projects/Word Model/04_data/oulad/oulad_student_table.csv"
+  "output_csv": "data/oulad/oulad_student_table.csv"
 }
