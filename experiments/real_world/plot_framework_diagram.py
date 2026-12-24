@@ -265,7 +265,7 @@ def main():
     # =========================================================================
     ax.text(
         0.50, 0.945,
-        "Causal World Model for Data Operations: Pre-Execution Consequence & Safe Decision Framework",
+        "PRESAGE: Forecasting the Effects of Tabular Data Cleaning for Classification",
         ha="center", va="center", fontsize=14.2, fontweight="bold", color="#0F172A"
     )
 

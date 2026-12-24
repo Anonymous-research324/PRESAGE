@@ -188,7 +188,7 @@ def main():
     ap.add_argument("--split", choices=["val", "test"], required=True)
     ap.add_argument("--shard", type=int, default=None)
     ap.add_argument("--num-shards", type=int, default=5)
-    ap.add_argument("--model", type=str, default="/root/fshare/models/Qwen/Qwen2.5-3B-Instruct")
+    ap.add_argument("--model", type=str, default="Qwen/Qwen2.5-3B-Instruct")
     ap.add_argument("--merge", action="store_true")
     args = ap.parse_args()
     if args.merge:
